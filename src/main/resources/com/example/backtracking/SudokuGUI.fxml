@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="20.0" style="-fx-background-color: white;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.backtracking.SudokuController">
+   <children>
+      <ScrollPane fx:id="sp" maxHeight="320.0" maxWidth="405.0" prefHeight="320.0" prefWidth="405.0" style="-fx-border-color: white;" />
+      <ImageView fx:id="restart" fitHeight="40.0" fitWidth="61.0" onMouseClicked="#restart" onMousePressed="#restartOnMousePressed" onMouseReleased="#restartOnMouseReleased" pickOnBounds="true" preserveRatio="true" style="-fx-cursor: hand;">
+         <image>
+            <Image url="@restartButton.png" />
+         </image>
+      </ImageView>
+      <HBox alignment="CENTER" prefHeight="62.0" prefWidth="507.0" spacing="50.0">
+         <children>
+            <Button fx:id="showSolution" mnemonicParsing="false" onAction="#showSolution" onMouseEntered="#mouseOnShowSolution" onMouseExited="#mouseOffShowSolution" onMousePressed="#showSolutionOnMousePressed" onMouseReleased="#showSolutionOnMouseReleased" prefHeight="50.0" prefWidth="182.0" style="-fx-background-color: #4fb0a8; -fx-text-fill: white; -fx-background-radius: 12;" text="SHOW SOLUTION">
+               <font>
+                  <Font name="Impact" size="17.0" />
+               </font>
+            </Button>
+            <Button fx:id="submit" mnemonicParsing="false" onAction="#checkAnswer" onMouseEntered="#mouseOnSubmit" onMouseExited="#mouseOffSubmit" onMousePressed="#submitOnMousePressed" onMouseReleased="#submitOnMouseReleased" prefHeight="50.0" prefWidth="182.0" style="-fx-background-color: #4fb0a8; -fx-text-fill: white; -fx-background-radius: 12;" text="SUBMIT">
+               <font>
+                  <Font name="Impact" size="20.0" />
+               </font>
+            </Button>
+            <Button fx:id="revert" mnemonicParsing="false" onAction="#revert" onMouseEntered="#mouseOnReturn" onMouseExited="#mouseOffReturn" onMousePressed="#returnOnMousePressed" onMouseReleased="#returnOnMouseReleased" prefHeight="50.0" prefWidth="182.0" style="-fx-background-color: #4fb0a8; -fx-text-fill: white; -fx-background-radius: 12;" text="RETURN">
+               <font>
+                  <Font name="Impact" size="20.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+      <Label fx:id="resultLabel" alignment="CENTER" prefHeight="35.0" prefWidth="502.0">
+         <font>
+            <Font size="24.0" />
+         </font>
+      </Label>
+   </children>
+   <padding>
+      <Insets bottom="40.0" left="40.0" right="40.0" />
+   </padding>
+</VBox>
